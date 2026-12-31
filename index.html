@@ -4,14 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Mises à jour</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10130e">
+<title>Lisière · Installation</title>
 <style>
-  :root { color-scheme: dark }
-  body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 24px; box-sizing: border-box; background: #12140f; color: #d9d2c0; font: 16px/1.6 system-ui, "Segoe UI", sans-serif }
-  main { max-width: 34rem }
-  h1 { font-weight: 300; letter-spacing: .08em; margin: 0 0 .6em; font-size: 1.6rem }
-  p { margin: 0; color: #a59d8a }
+  :root { --nuit: #10130e; --papier: #e4dcc6; --brume: #a9a38f; --or: #e6c88c; --cuivre: #c98a35 }
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--nuit); color: var(--papier); font: 17px/1.6 "Segoe UI", system-ui, sans-serif }
+  header { position: relative; min-height: 25rem; height: 60vh; max-height: 36rem; overflow: hidden; background: linear-gradient(#1c2a2b, #4d5b4c 48%, #a9925f 74%, #c7a566) }
+  header svg { position: absolute; inset: 0; width: 100%; height: 100% }
+  .titre { position: absolute; left: 0; right: 0; top: 13%; padding: 0 24px }
+  .titre div { max-width: 60rem; margin: 0 auto }
+  main { max-width: calc(60rem + 48px); margin: 0 auto; width: 100% }
+  h1 { margin: 0; font-weight: 300; font-size: clamp(2.8rem, 9vw, 5.6rem); line-height: 1.05; letter-spacing: .09em; color: #f5ecd4 }
+  .titre p { margin: .7rem 0 1.7rem; max-width: 27rem; color: #ece3cb }
+  .prendre { display: inline-block; padding: .85rem 1.5rem; background: var(--cuivre); color: #171006; font-weight: 600; text-decoration: none; border-radius: 3px }
+  .prendre:hover { background: #dc9c45 }
+  .prendre:focus-visible { outline: 3px solid #fff3d6; outline-offset: 3px }
+  .detail { display: block; margin-top: .7rem; font-size: .88rem; color: #ece3cb }
+  main { flex: 1; padding: 2.6rem 24px 4rem; display: grid; grid-template-columns: 3fr 2fr; gap: 2.5rem 4rem }
+  h2 { margin: 0 0 1rem; font-weight: 400; font-size: 1.3rem; color: var(--or) }
+  ol { margin: 0; padding-left: 1.3rem } li { margin-bottom: .8rem; padding-left: .3rem } li::marker { color: var(--or) }
+  main p { margin: 0 0 .9rem; color: var(--brume) } strong { font-weight: 600; color: var(--papier) }
+  @media (max-width: 44rem) { main { grid-template-columns: 1fr } header { height: 31rem } .titre { top: 9% } }
 </style>
 </head>
-<body><main><h1>Mises à jour</h1><p>Cette adresse sert aux mises à jour automatiques d'un projet personnel. Il n'y a rien à télécharger ici.</p></main></body>
+<body>
+<header>
+  <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="foret"></svg>
+  <div class="titre"><div>
+    <h1>LISIÈRE</h1>
+    <p>Un projet personnel. Le lanceur télécharge le jeu et l'installe, avec un code.</p>
+    <a class="prendre" href="Lanceur-Lisiere.exe" download>Télécharger le lanceur</a>
+    <span class="detail">Windows 10 ou 11, 64 bits</span>
+  </div></div>
+</header>
+<main>
+  <section>
+    <h2>Installer</h2>
+    <ol>
+      <li>Télécharge le lanceur et ouvre-le. Si le navigateur hésite, choisis <strong>Conserver</strong>.</li>
+      <li>Si Windows affiche « Windows a protégé votre ordinateur », choisis <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>. Le lanceur n'est pas signé par un éditeur, d'où ce message.</li>
+      <li>Entre ton code d'installation et clique sur <strong>Installer</strong>. Le jeu pèse environ 180 Mo à télécharger.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Bon à savoir</h2>
+    <p><strong>Sans code, rien ne s'installe.</strong> Il n'est pas donné sur ce site.</p>
+    <p>Le jeu se met ensuite à jour tout seul, à chaque lancement.</p>
+    <p>S'il est déjà installé, le lanceur le répare sans toucher à la partie.</p>
+  </section>
+</main>
+<script>
+  // lisière dessinée par le code : quatre rangées d'arbres, de la plus lointaine à la plus proche
+  let g = 7; const h = () => (g = (g * 16807) % 2147483647) / 2147483647, svg = document.getElementById('foret')
+  const f = v => v.toFixed(1), tracer = (d, teinte) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); p.setAttribute('fill', teinte); svg.append(p) }
+  // une cime : des bosses de feuillage posées sur un arc, sans jamais redescendre jusqu'au sol
+  const cime = (x, y, l, t, n) => { let d = ''; for (let k = 0; k < n; k++) { const m = i => .4 + .6 * Math.sin(Math.PI * i / n), b = x + l * (k + 1) / n; d += `Q${f(b - l / n / 2)} ${f(y - t * m(k + .5) - l / n * (.35 + h() * .3))} ${f(b)} ${f(y - t * m(k + 1))}` } return d }
+  const rangee = (y, haut, pas, teinte) => {
+    let d = `M-40 620V${f(y - haut * .3)}`, grands = ''
+    for (let x = -40; x < 1660;) {
+      const l = pas * (.6 + h() * .8), t = haut * (.45 + h() * .55); d += cime(x, y, l, t, 3 + (h() * 3 | 0))
+      if (h() < .17) { const a = x + l / 2, w = pas * (.55 + h() * .3), s = y - haut * (1 + h() * .35), e = pas * .035; grands += `M${f(a - e)} ${y}L${f(a - e * .5)} ${f(s)}H${f(a + e * .5)}L${f(a + e)} ${y}ZM${f(a - w)} ${f(s)}` + cime(a - w, s + w * .12, w * 2, w * .3, 5) + `Q${f(a)} ${f(s + w * .22)} ${f(a - w)} ${f(s)}Z` }
+      x += l
+    }
+    tracer(d + 'V620Z' + grands, teinte)
+  }
+  rangee(430, 46, 70, '#7f8159'); rangee(470, 72, 96, '#565f43'); rangee(520, 100, 130, '#2f3a2a'); rangee(585, 120, 170, '#10130e')
+</script>
+</body>
 </html>
